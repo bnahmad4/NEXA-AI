@@ -127,7 +127,7 @@ export async function generateNexaReply(
     const model = candidateModels[idx];
 
     // Up to 2 attempts per model for transient spikes
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 1; attempt++) {
       try {
         const response = await withTimeout(
           client.models.generateContent({
@@ -139,7 +139,7 @@ export async function generateNexaReply(
               maxOutputTokens: 2048,
             },
           }),
-          18000,
+          3000,
           `gemini:${model}`
         );
 
